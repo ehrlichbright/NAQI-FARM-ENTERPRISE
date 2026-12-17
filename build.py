@@ -27,7 +27,7 @@ def wa(msg):
 
 WA_GENERAL = wa("Hello NAQI FARM ENTERPRISE, I'd like today's price for Original Olein oil / frozen foods.")
 WA_OIL = wa("Hello NAQI FARM ENTERPRISE, I'd like today's price per litre for Original Olein oil. My container size is: ")
-WA_FROZEN = wa("Hello NAQI FARM ENTERPRISE, which frozen fish and chicken cartons do you have today, and at what price?")
+WA_FROZEN = wa("Hello NAQI FARM ENTERPRISE, which frozen fish and chicken do you have today, and what are your prices per kg and per carton?")
 WA_DELIVERY = wa("Hello NAQI FARM ENTERPRISE, I'd like to arrange delivery. My location is: ")
 
 # ---------- Icons (inline SVG, stroke = currentColor) ----------
@@ -116,7 +116,7 @@ def header(active):
     )
     return f'''<a class="skip-link" href="#main">Skip to content</a>
 <div class="topbar"><div class="container">
-  <span>Original, unadulterated Olein oil by the litre &middot; Frozen fish &amp; chicken by the carton</span>
+  <span>Original, unadulterated Olein oil by the litre &middot; Frozen fish &amp; chicken by the kg or carton</span>
   <span><span class="hide-sm">Orders: </span><a href="tel:{PHONE_TEL}" data-track="topbar">{PHONE_DISPLAY}</a></span>
 </div></div>
 <header class="site-header"><div class="container">
@@ -137,7 +137,7 @@ def footer():
     <div>
       <a class="footer-logo" href="index.html"><img src="assets/img/logo.png" alt="NAQI FARM ENTERPRISE: Pure, fresh and healthy" width="342" height="300" loading="lazy"></a>
       <p class="tagline">Straight from the source. Measured in front of you.</p>
-      <p>Original, unadulterated Olein oil without paying for the packaging, and frozen fish and chicken by the carton, for traders, kitchens and homes across Nigeria.</p>
+      <p>Original, unadulterated Olein oil without paying for the packaging, and frozen fish and chicken by the kg or carton, for traders, kitchens and homes across Nigeria.</p>
       <div class="socials">
         <a href="{IG}" target="_blank" rel="noopener" aria-label="NAQI FARM ENTERPRISE on Instagram">{I["ig"]}</a>
         <a href="{FB}" target="_blank" rel="noopener" aria-label="NAQI FARM Enterprise on Facebook">{I["fb"]}</a>
@@ -146,8 +146,8 @@ def footer():
     </div>
     <div><h4>Products</h4><ul>
       <li><a href="vegetable-oil.html">Original Olein oil by the litre</a></li>
-      <li><a href="frozen-foods.html">Frozen fish (cartons)</a></li>
-      <li><a href="frozen-foods.html">Frozen chicken (cartons)</a></li>
+      <li><a href="frozen-foods.html">Frozen fish (kg or carton)</a></li>
+      <li><a href="frozen-foods.html">Frozen chicken (kg or carton)</a></li>
       <li><a href="contact.html#order">Request a price</a></li>
     </ul></div>
     <div><h4>Company</h4><ul>
@@ -184,7 +184,7 @@ BUSINESS = {
     "url": SITE + "/",
     "logo": SITE + "/assets/img/logo.png",
     "image": [SITE + "/assets/img/og-image.jpg", SITE + "/assets/img/depot/oil-tank-front.jpg"],
-    "description": "Lagos depot selling original, unadulterated Olein refined vegetable oil (popularly known as Kings oil) by the litre, from 10 litres, into customers' own containers through a metering system, plus frozen fish and chicken by the carton. Serving traders, restaurants, hotels, supermarkets and bulk buyers across Nigeria.",
+    "description": "Lagos depot selling original, unadulterated Olein refined vegetable oil (popularly known as Kings oil) by the litre, from 10 litres, into customers' own containers through a metering system, plus frozen fish and chicken by the kg or by the carton. Serving traders, restaurants, hotels, supermarkets and bulk buyers across Nigeria.",
     "telephone": PHONE_TEL,
     "foundingDate": "2023-05-13",
     "slogan": "Straight from the source. Measured in front of you.",
@@ -286,7 +286,7 @@ def faq_block(items):
     return f'<div class="faq">{html}</div>', schema
 
 
-def cta_band(heading="Ready to stop paying for packaging?", text="Send us your container size or carton quantity on WhatsApp and we will reply with today's price.", track="cta-band"):
+def cta_band(heading="Ready to stop paying for packaging?", text="Send us your container size, or the kg or cartons you need, on WhatsApp and we will reply with today's price.", track="cta-band"):
     return f'''<section class="section"><div class="container"><div class="cta-band reveal">
   <span class="eyebrow">Get today's price</span>
   <h2>{heading}</h2>
@@ -359,9 +359,9 @@ HOME_FAQ = [
     ("Do you sell outside Lagos?",
      "Yes. We are based in Lagos and serve market traders, restaurants, hotels, supermarkets and bulk buyers across Nigeria."),
     ("What frozen foods do you have?",
-     "We sell frozen Panla, Shawa and Titus fish, and frozen chicken, all packed in cartons and kept properly stored. Message us on WhatsApp for what is in stock today."),
+     "We sell frozen Panla, Shawa and Titus fish, and frozen chicken, by the kg or by the carton, all kept properly stored. Message us on WhatsApp for what is in stock today."),
     ("How do I get today's price?",
-     f"Prices move with the market, so we quote daily. Send a WhatsApp message or call {PHONE_DISPLAY} with your container size or carton quantity."),
+     f"Prices move with the market, so we quote daily. Send a WhatsApp message or call {PHONE_DISPLAY} with your container size, or the kg or cartons you need."),
 ]
 
 faq_html, faq_schema = faq_block(HOME_FAQ)
@@ -430,7 +430,7 @@ home = f'''
       <article class="card product-card reveal">
         <div class="product-media fish"><img src="assets/img/products/panla-fish.jpg" alt="Frozen Panla fish laid out in a tray" width="960" height="600" loading="lazy"></div>
         <div class="product-body">
-          <span class="tag">By the carton</span>
+          <span class="tag">By the kg or carton</span>
           <h3>Frozen fish</h3>
           <p>Panla, Shawa and Titus, packed in cartons and kept properly stored so it reaches your shop or kitchen the way it should.</p>
           <div class="btn-row"><a class="btn btn-outline btn-sm" href="frozen-foods.html">Learn more</a><a class="btn btn-wa btn-sm" href="{WA_FROZEN}" target="_blank" rel="noopener" data-track="product-fish">{I["wa"]} Price</a></div>
@@ -439,7 +439,7 @@ home = f'''
       <article class="card product-card reveal">
         <div class="product-media chicken"><img src="assets/img/products/chicken-carton.jpg" alt="A frozen carton of chicken in cold storage" width="960" height="600" loading="lazy"></div>
         <div class="product-body">
-          <span class="tag">By the carton</span>
+          <span class="tag">By the kg or carton</span>
           <h3>Frozen chicken</h3>
           <p>A range of chicken types in cartons, properly stored for restaurants, hotels, retailers and families buying in bulk.</p>
           <div class="btn-row"><a class="btn btn-outline btn-sm" href="frozen-foods.html">Learn more</a><a class="btn btn-wa btn-sm" href="{WA_FROZEN}" target="_blank" rel="noopener" data-track="product-chicken">{I["wa"]} Price</a></div>
@@ -480,7 +480,7 @@ home = f'''
       <div class="card audience reveal"><div class="icon-badge gold">{I["store"]}</div><div><h3>Market traders</h3><p>Buy at depot level, resell with a healthier margin.</p></div></div>
       <div class="card audience reveal"><div class="icon-badge">{I["chef"]}</div><div><h3>Restaurants &amp; caterers</h3><p>Steady supply of oil, fish and chicken for daily service.</p></div></div>
       <div class="card audience reveal"><div class="icon-badge ice">{I["bed"]}</div><div><h3>Hotels</h3><p>Bulk kitchen staples with honest, metered quantities.</p></div></div>
-      <div class="card audience reveal"><div class="icon-badge">{I["cart"]}</div><div><h3>Supermarkets</h3><p>Frozen cartons and oil supply for your shelves and freezers.</p></div></div>
+      <div class="card audience reveal"><div class="icon-badge">{I["cart"]}</div><div><h3>Supermarkets</h3><p>Frozen fish and chicken by the kg or carton, plus oil, for your shelves and freezers.</p></div></div>
       <div class="card audience reveal"><div class="icon-badge gold">{I["users"]}</div><div><h3>Bulk buyers</h3><p>Large orders, sourced direct and measured exactly.</p></div></div>
       <div class="card audience reveal"><div class="icon-badge ice">{I["home"]}</div><div><h3>Families</h3><p>Bring your keg, stock up and stop paying for bottles.</p></div></div>
     </div>
@@ -660,19 +660,19 @@ page(
 FROZEN_FAQ = [
     ("What types of fish and chicken do you have?",
      "We stock Panla, Shawa and Titus fish, plus a range of chicken types. Availability changes, so message us on WhatsApp for what is in stock today."),
-    ("Do you sell by the carton only?",
-     "Our frozen foods are packed and sold in cartons. Tell us the quantity you need and we will confirm."),
+    ("Do you sell by the kg or by the carton?",
+     "Both. Buy by the kg if you need a smaller quantity, or by the carton for bulk and resale. Tell us what you need and we will confirm today's price."),
     ("How are the frozen foods stored?",
      "Our fish and chicken are kept properly stored so they reach your shop or kitchen the way they should."),
-    ("Can you deliver frozen cartons?",
+    ("Can you deliver frozen fish and chicken?",
      "Yes, on request. Delivery is charged separately from the product price. Share your location for a quote."),
 ]
 frozen_faq_html, frozen_faq_schema = faq_block(FROZEN_FAQ)
 frozen_crumbs = [("index.html", "Home"), ("frozen-foods.html", "Frozen Foods")]
 FROZEN_HERO = image_hero(
     "hero-frozen-fish", "Frozen Shawa fish packed in a lined carton on ice", 1800, 771, "80% center", frozen_crumbs,
-    "Frozen fish and chicken by the carton in Lagos. <em>Panla, Shawa, Titus and chicken.</em>",
-    "Packed in cartons and kept properly stored, so it reaches your shop or kitchen the way it should.",
+    "Frozen fish and chicken by the kg or carton in Lagos. <em>Panla, Shawa, Titus and chicken.</em>",
+    "Buy a few kg for your kitchen or full cartons for your shop. Kept properly stored, so it reaches you the way it should.",
     f'<a class="btn btn-wa" href="{WA_FROZEN}" target="_blank" rel="noopener" data-track="frozen-hero">{I["wa"]} See what&#39;s in stock today</a>'
     f'<a class="btn btn-soft" href="tel:{PHONE_TEL}" data-track="frozen-hero">{I["phone"]} Call to order</a>',
 )
@@ -684,26 +684,26 @@ frozen = f'''
     <article class="card product-card reveal">
       <div class="product-media fish"><img src="assets/img/products/fish-carton.jpg" alt="Frozen Shawa fish packed in a lined carton" width="960" height="600" loading="lazy"></div>
       <div class="product-body">
-        <span class="tag">Cartons</span>
+        <span class="tag">By the kg or carton</span>
         <h3>Frozen fish: Panla, Shawa and Titus</h3>
-        <p>Three favourites for homes, restaurants and retailers, packed in cartons and kept properly stored. Ask for today's stock and carton prices.</p>
-        <div class="btn-row"><a class="btn btn-wa btn-sm" href="{wa("Hello NAQI FARM ENTERPRISE, which frozen fish cartons do you have today, and at what price?")}" target="_blank" rel="noopener" data-track="frozen-fish">{I["wa"]} Ask about fish</a></div>
+        <p>Three favourites for homes, restaurants and retailers, packed in cartons and kept properly stored. Ask for today's stock and prices per kg or carton.</p>
+        <div class="btn-row"><a class="btn btn-wa btn-sm" href="{wa("Hello NAQI FARM ENTERPRISE, which frozen fish do you have today, and what are your prices per kg and per carton?")}" target="_blank" rel="noopener" data-track="frozen-fish">{I["wa"]} Ask about fish</a></div>
       </div>
     </article>
     <article class="card product-card reveal">
       <div class="product-media chicken"><img src="assets/img/products/chicken-carton.jpg" alt="A frozen carton of chicken in cold storage" width="960" height="600" loading="lazy"></div>
       <div class="product-body">
-        <span class="tag">Cartons</span>
+        <span class="tag">By the kg or carton</span>
         <h3>Frozen chicken</h3>
         <p>A range of chicken types for kitchens, hotels and shops buying in bulk. Ask for today's list and prices.</p>
-        <div class="btn-row"><a class="btn btn-wa btn-sm" href="{wa("Hello NAQI FARM ENTERPRISE, which frozen chicken cartons do you have today, and at what price?")}" target="_blank" rel="noopener" data-track="frozen-chicken">{I["wa"]} Ask about chicken</a></div>
+        <div class="btn-row"><a class="btn btn-wa btn-sm" href="{wa("Hello NAQI FARM ENTERPRISE, which frozen chicken do you have today, and what are your prices per kg and per carton?")}" target="_blank" rel="noopener" data-track="frozen-chicken">{I["wa"]} Ask about chicken</a></div>
       </div>
     </article>
   </div>
 </div></section>
 
 <section class="section section-alt"><div class="container">
-  <div class="section-head center"><span class="eyebrow">From our cold room</span><h2>Packed in cartons, kept frozen</h2>
+  <div class="section-head center"><span class="eyebrow">From our cold room</span><h2>By the kg or carton, kept frozen</h2>
   <p class="lead">Panla, Shawa, Titus and chicken, stored the way they should be until they leave our depot.</p></div>
   <div class="depot-gallery">
     <figure class="reveal"><img src="assets/img/products/panla-fish-tall.jpg" alt="Frozen Panla fish in a tray" width="900" height="1200" loading="lazy"><figcaption>Panla Fish (KG)</figcaption></figure>
@@ -716,7 +716,7 @@ frozen = f'''
   <div class="section-head center"><span class="eyebrow">The NAQI standard</span><h2>The same honest thinking, applied to frozen food</h2></div>
   <div class="grid grid-3">
     <div class="card reveal"><div class="icon-badge ice">{I["snow"]}</div><h3>Properly stored</h3><p>Kept frozen the way it should be, from our depot until it leaves.</p></div>
-    <div class="card reveal"><div class="icon-badge gold">{I["box"]}</div><h3>Packed in cartons</h3><p>Clear, countable quantities that are easy to stock and resell.</p></div>
+    <div class="card reveal"><div class="icon-badge gold">{I["box"]}</div><h3>By the kg or carton</h3><p>Buy a few kg for the week, or full cartons to stock and resell.</p></div>
     <div class="card reveal"><div class="icon-badge">{I["truck"]}</div><h3>Pickup or delivery</h3><p>Collect with your own transport, or ask us to arrange delivery (charged separately).</p></div>
   </div>
 </div></section>
@@ -726,12 +726,12 @@ frozen = f'''
   {frozen_faq_html}
 </div></section>
 
-{cta_band("Stock your freezer or your shop", "Ask on WhatsApp for today's available fish and chicken types, carton prices and delivery options.", "frozen-cta")}
+{cta_band("Stock your freezer or your shop", "Ask on WhatsApp for today's available fish and chicken, prices per kg or carton, and delivery options.", "frozen-cta")}
 '''
 page(
     "frozen-foods.html",
-    "Frozen Panla, Shawa, Titus & Chicken by the Carton, Lagos | NAQI FARM",
-    "Buy frozen Panla, Shawa and Titus fish and chicken by the carton in Mushin, Lagos. Properly stored, for restaurants, hotels, supermarkets, traders and families. Delivery on request.",
+    "Frozen Panla, Shawa, Titus & Chicken by the KG or Carton | NAQI FARM",
+    "Buy frozen Panla, Shawa and Titus fish and chicken by the kg or by the carton in Mushin, Lagos. Properly stored, for restaurants, hotels, supermarkets, traders and families. Delivery on request.",
     frozen,
     extra_schema=[frozen_faq_schema],
     crumbs=frozen_crumbs,
@@ -747,8 +747,8 @@ TEAM = [
      "Kafilat oversees day-to-day operations, making sure every customer is served with honest measurement and the care the business was built on."),
     ("Yunusa Akande Bakare", "Senior Supervisor", "YB", "yunusa-bakare",
      "Yunusa supervises depot operations, from tanker deliveries to metered filling, so every litre is measured accurately."),
-    ("Jubril Abayomi Balogun", "Senior Supervisor", "JB", "jubril-balogun",
-     "Jubril supervises orders and customer service, coordinating frozen food stock, pickups and delivery requests."),
+    ("Shuaib Oluwaseyi Olokodana", "Assistant Supervisor", "SO", "shuaib-olokodana",
+     "Shuaib supports the supervisors in daily depot operations, helping with customer orders, frozen food stock, pickups and delivery requests."),
 ]
 team_cards = "".join(
     f'''<div class="card team-card reveal">
@@ -850,11 +850,11 @@ contact = f'''
           </select></div>
         <div class="field"><label for="f-product">Product</label>
           <select id="f-product" name="product" required>
-            <option>Original Olein oil (by the litre)</option><option>Frozen fish (cartons)</option><option>Frozen chicken (cartons)</option><option>Oil and frozen foods</option>
+            <option>Original Olein oil (by the litre)</option><option>Frozen fish (kg or carton)</option><option>Frozen chicken (kg or carton)</option><option>Oil and frozen foods</option>
           </select></div>
       </div>
       <div class="form-row">
-        <div class="field"><label for="f-qty">Quantity / container size</label><input id="f-qty" name="quantity" placeholder="e.g. 2 drums, 3 kegs, 5 cartons (oil from {MIN_LITRES} litres)" required></div>
+        <div class="field"><label for="f-qty">Quantity / container size</label><input id="f-qty" name="quantity" placeholder="e.g. 2 drums, 3 kegs, 10 kg, 5 cartons (oil from {MIN_LITRES} litres)" required></div>
         <div class="field"><label for="f-ful">Pickup or delivery?</label>
           <select id="f-ful" name="fulfilment"><option>I'll pick up at the depot</option><option>Please arrange delivery (quote separately)</option></select></div>
       </div>
@@ -880,7 +880,7 @@ contact = f'''
 page(
     "contact.html",
     "Contact & Order | NAQI FARM ENTERPRISE, Mushin Lagos",
-    f"Order Original Olein oil by the litre (from 10 litres) or frozen fish and chicken by the carton. WhatsApp or call {PHONE_DISPLAY}. Depot: 104 Ishaga Road, Idi-Araba, Mushin, Lagos.",
+    f"Order Original Olein oil by the litre (from 10 litres) or frozen fish and chicken by the kg or carton. WhatsApp or call {PHONE_DISPLAY}. Depot: 104 Ishaga Road, Idi-Araba, Mushin, Lagos.",
     contact,
     extra_schema=[{"@type": "ContactPage", "url": SITE + "/contact.html", "about": {"@id": SITE + "/#business"}}],
     crumbs=contact_crumbs,
@@ -943,7 +943,7 @@ for p in POSTS:
     {p["body"]}
     <aside class="post-cta">
       <h3>Get today's price</h3>
-      <p>Send your container size or carton quantity on WhatsApp. We reply with today's price and delivery options.</p>
+      <p>Send your container size, or the kg or cartons you need, on WhatsApp. We reply with today's price and delivery options.</p>
       <div class="btn-row">
         <a class="btn btn-wa" href="{WA_GENERAL}" target="_blank" rel="noopener" data-track="post-{p["slug"]}">{I["wa"]} Chat on WhatsApp</a>
         <a class="btn btn-outline" href="tel:{PHONE_TEL}" data-track="post-{p["slug"]}">{I["phone"]} Call {PHONE_DISPLAY}</a>
